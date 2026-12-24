@@ -1,0 +1,147 @@
+{
+  "records": [
+    {
+      "month": "2026-10",
+      "service": "Compute",
+      "resource_id": "qb-api-cluster-nodes",
+      "region": "ap-south-1",
+      "usage_type": "Instance runtime",
+      "usage_quantity": 1440.0,
+      "unit": "hours",
+      "cost_inr": 18500.0,
+      "description": "Auto-scaling FastAPI application servers (2 vCPU, 4 GB RAM)"
+    },
+    {
+      "month": "2026-10",
+      "service": "Compute",
+      "resource_id": "qb-worker-nodes",
+      "region": "ap-south-1",
+      "usage_type": "Instance runtime",
+      "usage_quantity": 720.0,
+      "unit": "hours",
+      "cost_inr": 6200.0,
+      "description": "Background workers for order processing and notifications"
+    },
+    {
+      "month": "2026-10",
+      "service": "Database",
+      "resource_id": "qb-postgres-primary",
+      "region": "ap-south-1",
+      "usage_type": "Managed database instance",
+      "usage_quantity": 720.0,
+      "unit": "hours",
+      "cost_inr": 15400.0,
+      "description": "PostgreSQL primary instance for transactional order data (4 vCPU, 16 GB RAM)"
+    },
+    {
+      "month": "2026-10",
+      "service": "Database",
+      "resource_id": "qb-postgres-replica",
+      "region": "ap-south-1",
+      "usage_type": "Managed database read replica",
+      "usage_quantity": 720.0,
+      "unit": "hours",
+      "cost_inr": 7700.0,
+      "description": "PostgreSQL read replica for reporting and heavy queries"
+    },
+    {
+      "month": "2026-10",
+      "service": "Cache",
+      "resource_id": "qb-redis-cluster",
+      "region": "ap-south-1",
+      "usage_type": "Managed cache instance",
+      "usage_quantity": 720.0,
+      "unit": "hours",
+      "cost_inr": 4800.0,
+      "description": "Redis cluster for live rider tracking and session caching"
+    },
+    {
+      "month": "2026-10",
+      "service": "Storage",
+      "resource_id": "qb-media-object-storage",
+      "region": "ap-south-1",
+      "usage_type": "Standard storage",
+      "usage_quantity": 450.0,
+      "unit": "GB-months",
+      "cost_inr": 1125.0,
+      "description": "Object storage for restaurant menus and dish photos"
+    },
+    {
+      "month": "2026-10",
+      "service": "Storage",
+      "resource_id": "qb-db-backups",
+      "region": "ap-south-1",
+      "usage_type": "Backup storage",
+      "usage_quantity": 250.0,
+      "unit": "GB-months",
+      "cost_inr": 500.0,
+      "description": "Automated daily snapshot backups for PostgreSQL"
+    },
+    {
+      "month": "2026-10",
+      "service": "Networking",
+      "resource_id": "qb-load-balancer",
+      "region": "ap-south-1",
+      "usage_type": "Application load balancer",
+      "usage_quantity": 720.0,
+      "unit": "hours",
+      "cost_inr": 3500.0,
+      "description": "Load balancer handling incoming traffic across API servers"
+    },
+    {
+      "month": "2026-10",
+      "service": "Networking",
+      "resource_id": "qb-cdn-distribution",
+      "region": "global",
+      "usage_type": "Data transfer out",
+      "usage_quantity": 1200.0,
+      "unit": "GB",
+      "cost_inr": 7200.0,
+      "description": "CDN data transfer for fast image and asset delivery across metros"
+    },
+    {
+      "month": "2026-10",
+      "service": "Networking",
+      "resource_id": "qb-nat-gateway",
+      "region": "ap-south-1",
+      "usage_type": "NAT gateway data processing",
+      "usage_quantity": 350.0,
+      "unit": "GB",
+      "cost_inr": 1750.0,
+      "description": "NAT gateway for secure outbound traffic from private subnets"
+    },
+    {
+      "month": "2026-10",
+      "service": "Container Registry",
+      "resource_id": "qb-container-registry",
+      "region": "ap-south-1",
+      "usage_type": "Registry storage",
+      "usage_quantity": 35.0,
+      "unit": "GB-months",
+      "cost_inr": 350.0,
+      "description": "Storage for FastAPI container images"
+    },
+    {
+      "month": "2026-10",
+      "service": "Monitoring",
+      "resource_id": "qb-apm-logs",
+      "region": "ap-south-1",
+      "usage_type": "Log ingestion and APM",
+      "usage_quantity": 110.0,
+      "unit": "GB",
+      "cost_inr": 4800.0,
+      "description": "Centralized logging, metrics, and APM for sub-200ms latency tracking"
+    },
+    {
+      "month": "2026-10",
+      "service": "Messaging",
+      "resource_id": "qb-order-events-queue",
+      "region": "ap-south-1",
+      "usage_type": "Message queue requests",
+      "usage_quantity": 15000000.0,
+      "unit": "requests",
+      "cost_inr": 2175.0,
+      "description": "Managed message queue for decoupled order event processing"
+    }
+  ]
+}

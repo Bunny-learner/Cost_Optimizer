@@ -1,0 +1,4 @@
+We are building AgriSense, an IoT telemetry and fleet monitoring platform for smart agriculture sensors.
+The platform uses Go ingestion services, MQTT broker, TimescaleDB for sensor time-series data, Python ML workers for anomaly detection, and Grafana dashboards.
+Our monthly cloud budget is 90000 INR.
+Non-functional requirements include 24/7 continuous ingestion from 10,000 devices, 90-day hot data retention with cold archival, and low-latency alerting.

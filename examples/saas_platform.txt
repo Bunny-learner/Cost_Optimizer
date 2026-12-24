@@ -1,0 +1,4 @@
+We are developing MetricPulse, a multi-tenant B2B SaaS analytics platform for mid-sized enterprises.
+The technology stack includes Node.js (NestJS) microservices, Next.js frontend, PostgreSQL, ClickHouse for time-series event ingestion, and Kafka for event streaming.
+Our monthly cloud budget is 120000 INR.
+Key non-functional requirements are strict tenant data isolation, SOC2-ready audit logging, 99.95% availability, and encrypted storage at rest and in transit.

@@ -1,0 +1,4 @@
+We run ShopEase, a growing D2C e-commerce platform with flash-sale traffic spikes.
+The stack consists of Django REST Framework, React storefront, MySQL database, Elasticsearch for product catalog search, and Celery workers with RabbitMQ.
+Our monthly cloud budget is 60000 INR.
+Non-functional requirements include handling 5x traffic spikes during festive sales, PCI-compliant payment integration, and fast search indexing.

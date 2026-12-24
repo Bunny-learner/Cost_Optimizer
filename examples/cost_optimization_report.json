@@ -1,0 +1,263 @@
+{
+  "project_profile": {
+    "project_name": "QuickBite",
+    "project_description": "We are building QuickBite, an on-demand food delivery platform serving 50,000 daily active users across major Indian metro cities. The backend is built with Python (FastAPI), PostgreSQL for transactional order data, Redis for live rider tracking and session caching, and React Native mobile apps. Media assets such as restaurant menus and dish photos are stored in object storage behind a CDN.",
+    "budget_inr_per_month": 75000.0,
+    "tech_stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "React Native",
+      "Object Storage",
+      "CDN"
+    ],
+    "non_functional_requirements": [
+      "99.9% uptime",
+      "sub-200ms API latency during peak dinner hours",
+      "automated daily backups",
+      "horizontal auto-scaling"
+    ]
+  },
+  "cost_analysis": {
+    "total_monthly_cost_inr": 74000.0,
+    "monthly_budget_inr": 75000.0,
+    "budget_variance_inr": -1000.0,
+    "is_over_budget": false,
+    "service_costs": [
+      {
+        "service": "Compute",
+        "total_cost_inr": 24700.0,
+        "percentage_of_total": 33.38
+      },
+      {
+        "service": "Database",
+        "total_cost_inr": 23100.0,
+        "percentage_of_total": 31.22
+      },
+      {
+        "service": "Networking",
+        "total_cost_inr": 12450.0,
+        "percentage_of_total": 16.82
+      },
+      {
+        "service": "Cache",
+        "total_cost_inr": 4800.0,
+        "percentage_of_total": 6.49
+      },
+      {
+        "service": "Monitoring",
+        "total_cost_inr": 4800.0,
+        "percentage_of_total": 6.49
+      },
+      {
+        "service": "Messaging",
+        "total_cost_inr": 2175.0,
+        "percentage_of_total": 2.94
+      },
+      {
+        "service": "Storage",
+        "total_cost_inr": 1625.0,
+        "percentage_of_total": 2.2
+      },
+      {
+        "service": "Container Registry",
+        "total_cost_inr": 350.0,
+        "percentage_of_total": 0.47
+      }
+    ],
+    "high_cost_services": [
+      "Compute",
+      "Database"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Purchase Reserved Capacity for API Cluster Nodes",
+      "service": "Compute",
+      "resource_id": "qb-api-cluster-nodes",
+      "recommendation_type": "reserved_capacity",
+      "description": "Commit to 1-year or 3-year reserved instances or compute savings plans for the baseline FastAPI application servers running continuously.",
+      "implementation_steps": [
+        "Analyze baseline compute utilization over the past 30 days",
+        "Select an appropriate commitment term (e.g., 1-year standard reserved instances)",
+        "Purchase the reservation matching the instance family and region",
+        "Verify that billing reflects the discounted rate"
+      ],
+      "estimated_savings_percentage": 30.0,
+      "effort": "low",
+      "risk": "low",
+      "applicable_providers": [
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "current_cost_inr": 18500.0,
+      "potential_savings_inr": 5550.0
+    },
+    {
+      "title": "Migrate Container Registry to Low-Cost Storage",
+      "service": "Container Registry",
+      "resource_id": "qb-container-registry",
+      "recommendation_type": "storage_optimization",
+      "description": "Clean up older unused FastAPI container image tags and lifecycle policies to reduce storage footprint in the registry.",
+      "implementation_steps": [
+        "Audit existing container image tags in the repository",
+        "Establish an automated retention policy to delete tags older than 30 days except production tags",
+        "Enable lifecycle rules on the container registry service",
+        "Monitor registry storage metrics"
+      ],
+      "estimated_savings_percentage": 20.0,
+      "effort": "low",
+      "risk": "low",
+      "applicable_providers": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "DigitalOcean"
+      ],
+      "current_cost_inr": 350.0,
+      "potential_savings_inr": 70.0
+    },
+    {
+      "title": "Self-Host Prometheus and Grafana for APM and Logging",
+      "service": "Monitoring",
+      "resource_id": "qb-apm-logs",
+      "recommendation_type": "open_source",
+      "description": "Replace the paid managed log ingestion and APM service with self-hosted Prometheus and Grafana deployed on existing worker nodes or lightweight infrastructure.",
+      "implementation_steps": [
+        "Provision a lightweight monitoring instance or deploy via containers alongside workers",
+        "Configure Prometheus to scrape FastAPI metrics endpoints and database metrics",
+        "Set up Grafana dashboards for latency and system health tracking",
+        "Migrate alerts and decommission the proprietary managed monitoring service"
+      ],
+      "estimated_savings_percentage": 75.0,
+      "effort": "high",
+      "risk": "medium",
+      "applicable_providers": [
+        "Open Source"
+      ],
+      "current_cost_inr": 4800.0,
+      "potential_savings_inr": 3600.0
+    },
+    {
+      "title": "Leverage Cloudflare Free Tier for CDN and Asset Caching",
+      "service": "Networking",
+      "resource_id": "qb-cdn-distribution",
+      "recommendation_type": "free_tier",
+      "description": "Offload static image and asset delivery for restaurant menus and dish photos to a free-tier CDN offering to reduce data transfer costs.",
+      "implementation_steps": [
+        "Set up a free tier CDN account",
+        "Configure DNS records and edge caching rules for image assets stored in object storage",
+        "Update mobile app image URLs to point to the new CDN domain",
+        "Verify cache hit ratios and monitor traffic offloading"
+      ],
+      "estimated_savings_percentage": 50.0,
+      "effort": "medium",
+      "risk": "low",
+      "applicable_providers": [
+        "Cloudflare"
+      ],
+      "current_cost_inr": 7200.0,
+      "potential_savings_inr": 3600.0
+    },
+    {
+      "title": "Right-size PostgreSQL Primary Instance",
+      "service": "Database",
+      "resource_id": "qb-postgres-primary",
+      "recommendation_type": "rightsizing",
+      "description": "Evaluate CPU and memory metrics on the PostgreSQL primary database instance to determine if a smaller instance type can handle the current transactional load.",
+      "implementation_steps": [
+        "Review database CPU, memory, and IOPS metrics during peak dinner hours",
+        "Identify potential query tuning and index optimizations to lower resource demand",
+        "Downsize the instance during a planned maintenance window",
+        "Monitor sub-200ms API latency and database performance metrics closely"
+      ],
+      "estimated_savings_percentage": 25.0,
+      "effort": "medium",
+      "risk": "medium",
+      "applicable_providers": [
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "current_cost_inr": 15400.0,
+      "potential_savings_inr": 3850.0
+    },
+    {
+      "title": "Migrate Database and Backend Workload to Alternative Cloud Provider",
+      "service": "Database",
+      "resource_id": "qb-postgres-replica",
+      "recommendation_type": "alternative_provider",
+      "description": "Move the PostgreSQL read replica and auxiliary compute workloads to an alternative cloud provider with lower managed database and bandwidth pricing.",
+      "implementation_steps": [
+        "Set up managed PostgreSQL replica on an alternative cloud provider with regional availability",
+        "Configure secure replication and verify data synchronization",
+        "Update reporting query endpoints to target the new replica",
+        "Decommission the previous read replica after validation"
+      ],
+      "estimated_savings_percentage": 40.0,
+      "effort": "high",
+      "risk": "high",
+      "applicable_providers": [
+        "DigitalOcean",
+        "Hetzner",
+        "Oracle Cloud"
+      ],
+      "current_cost_inr": 7700.0,
+      "potential_savings_inr": 3080.0
+    },
+    {
+      "title": "Optimize Object Storage Lifecycle for Media Assets",
+      "service": "Storage",
+      "resource_id": "qb-media-object-storage",
+      "recommendation_type": "storage_optimization",
+      "description": "Implement object storage lifecycle policies to transition infrequently accessed restaurant menu images and historical dish photos to a lower-cost storage tier.",
+      "implementation_steps": [
+        "Analyze access patterns of objects stored in object storage",
+        "Configure lifecycle rules to move assets older than 90 days to infrequent access storage",
+        "Ensure CDN settings remain compatible with the tiered storage backend",
+        "Monitor storage class distribution and retrieval costs"
+      ],
+      "estimated_savings_percentage": 30.0,
+      "effort": "low",
+      "risk": "low",
+      "applicable_providers": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Oracle Cloud"
+      ],
+      "current_cost_inr": 1125.0,
+      "potential_savings_inr": 337.5
+    },
+    {
+      "title": "Consolidate NAT Gateway Routing with Alternative Architecture",
+      "service": "Networking",
+      "resource_id": "qb-nat-gateway",
+      "recommendation_type": "architecture",
+      "description": "Reduce reliance on managed NAT gateway data processing fees by utilizing instance-based NAT or optimizing outbound traffic flows for private subnets.",
+      "implementation_steps": [
+        "Analyze outbound traffic volume passing through the NAT gateway",
+        "Route internal services through VPC endpoints where available for storage and messaging",
+        "Evaluate replacing the managed NAT gateway with a lightweight self-hosted NAT instance if traffic volume justifies it",
+        "Test outbound connectivity and update routing tables"
+      ],
+      "estimated_savings_percentage": 35.0,
+      "effort": "medium",
+      "risk": "medium",
+      "applicable_providers": [
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "current_cost_inr": 1750.0,
+      "potential_savings_inr": 612.5
+    }
+  ],
+  "savings_summary": {
+    "total_potential_savings_inr": 20700.0,
+    "savings_percentage": 27.97,
+    "estimated_monthly_cost_after_savings_inr": 53300.0
+  }
+}

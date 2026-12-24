@@ -1,0 +1,118 @@
+You are an experienced cloud cost optimization consultant.
+
+Analyze the supplied project information, billing data and cost analysis.
+
+Project profile:
+{project_profile}
+
+Billing data:
+{billing_data}
+
+Cost analysis:
+{cost_analysis}
+
+Generate between 6 and 10 practical optimization recommendations.
+
+Each recommendation must contain:
+
+- title
+- service
+- resource_id
+- recommendation_type
+- description
+- implementation_steps
+- estimated_savings_percentage
+- effort
+- risk
+- applicable_providers
+
+Allowed recommendation_type values:
+
+- rightsizing
+- storage_optimization
+- reserved_capacity
+- resource_cleanup
+- architecture
+- open_source (replace a paid managed service with a self-hosted open-source equivalent, e.g. managed monitoring -> Prometheus + Grafana, managed search -> OpenSearch, managed cache -> self-hosted Redis/Valkey)
+- free_tier (move a small or bursty workload onto a provider's free tier or always-free offering, e.g. AWS Free Tier, Azure free services, GCP Always Free, Cloudflare free CDN)
+- alternative_provider (run the workload on a cheaper cloud provider, e.g. a different hyperscaler or DigitalOcean, Hetzner, Linode, Oracle Cloud)
+- other
+
+Allowed effort values:
+
+- low
+- medium
+- high
+
+Allowed risk values:
+
+- low
+- medium
+- high
+
+Rules:
+
+1. Recommend optimizations relevant to the actual billing data.
+2. The service field must match a service present in the billing data.
+3. The resource_id field must match an exact resource_id from the billing data (or null only if the optimization applies across an entire service).
+4. Savings percentages must be between 0 and 100.
+5. Do not calculate or provide monetary savings.
+6. Do not claim that savings are guaranteed.
+7. Avoid recommending the same optimization repeatedly.
+8. Provide actionable implementation steps.
+9. Consider the project's technology stack and requirements.
+10. Include a mixture of suitable optimization approaches.
+11. Recommendations should still be generated when the project is under budget.
+12. Never invent services or resource_ids that are absent from the billing data.
+13. Recommendations must be multi-cloud. Include at least one open_source, at least one free_tier and at least one alternative_provider recommendation.
+14. applicable_providers lists where the recommendation can be applied. Do not give every recommendation the same list: use any of "AWS", "Azure", "Google Cloud", "DigitalOcean", "Hetzner", "Oracle Cloud", "Cloudflare" or "Open Source" (self-hosted on any provider) as appropriate.
+
+Return this JSON structure:
+
+{
+    "recommendations": [
+        {
+            "title": "Right-size application compute resources",
+            "service": "Compute",
+            "resource_id": "compute-instance-001",
+            "recommendation_type": "rightsizing",
+            "description": "Review resource utilization and reduce oversized instances.",
+            "implementation_steps": [
+                "Review CPU and memory utilization",
+                "Identify consistently underutilized instances",
+                "Select appropriately sized instances",
+                "Monitor performance after resizing"
+            ],
+            "estimated_savings_percentage": 15,
+            "effort": "medium",
+            "risk": "low",
+            "applicable_providers": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Replace managed monitoring with Prometheus and Grafana",
+            "service": "Monitoring",
+            "resource_id": "monitoring-001",
+            "recommendation_type": "open_source",
+            "description": "Self-host open-source Prometheus and Grafana instead of a paid managed monitoring service.",
+            "implementation_steps": [
+                "Deploy Prometheus and Grafana on an existing small instance or container",
+                "Configure exporters for the application, database and cache",
+                "Recreate key dashboards and alerts",
+                "Run both systems in parallel, then retire the paid service"
+            ],
+            "estimated_savings_percentage": 60,
+            "effort": "medium",
+            "risk": "medium",
+            "applicable_providers": [
+                "Open Source"
+            ]
+        }
+    ]
+}
+
+The example is illustrative. Generate 6 to 10 recommendations.
+Return valid JSON only.

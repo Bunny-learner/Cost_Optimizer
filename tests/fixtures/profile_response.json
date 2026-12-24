@@ -1,0 +1,16 @@
+{
+  "project_name": "QuickBite",
+  "project_description": "On-demand food delivery platform serving 50,000 daily active users.",
+  "budget_inr_per_month": 75000.0,
+  "tech_stack": [
+    "FastAPI",
+    "PostgreSQL",
+    "Redis",
+    "React Native"
+  ],
+  "non_functional_requirements": [
+    "99.9% uptime",
+    "Sub-200ms API latency",
+    "Automated daily backups"
+  ]
+}

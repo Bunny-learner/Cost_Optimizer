@@ -1,0 +1,89 @@
+{
+  "recommendations": [
+    {
+      "title": "Right-size FastAPI compute instances",
+      "service": "Compute",
+      "recommendation_type": "rightsizing",
+      "description": "Downsize underutilized API server instances based on off-peak CPU metrics.",
+      "implementation_steps": [
+        "Analyze 30-day CPU and memory P95 utilization",
+        "Switch oversized instances to smaller compute shapes",
+        "Enable horizontal auto-scaling for dinner peak hours"
+      ],
+      "estimated_savings_percentage": 20.0,
+      "effort": "medium",
+      "risk": "low",
+      "applicable_providers": ["AWS", "Azure", "Google Cloud"]
+    },
+    {
+      "title": "Schedule non-production staging shutdown",
+      "service": "Compute",
+      "recommendation_type": "resource_cleanup",
+      "description": "Turn off staging instances outside business hours.",
+      "implementation_steps": [
+        "Configure automated start/stop schedules",
+        "Keep staging active only during working hours"
+      ],
+      "estimated_savings_percentage": 10.0,
+      "effort": "low",
+      "risk": "low",
+      "applicable_providers": ["AWS", "Azure", "Google Cloud"]
+    },
+    {
+      "title": "Commit to 1-year reserved capacity for PostgreSQL",
+      "service": "Database",
+      "recommendation_type": "reserved_capacity",
+      "description": "Purchase reserved database capacity for steady-state primary workloads.",
+      "implementation_steps": [
+        "Review baseline database utilization",
+        "Select 1-year no-upfront reserved plan"
+      ],
+      "estimated_savings_percentage": 25.0,
+      "effort": "low",
+      "risk": "low",
+      "applicable_providers": ["AWS", "Azure", "Google Cloud"]
+    },
+    {
+      "title": "Apply lifecycle tiering to object storage and snapshots",
+      "service": "Storage",
+      "recommendation_type": "storage_optimization",
+      "description": "Move older backups and infrequently accessed menu assets to cool storage.",
+      "implementation_steps": [
+        "Configure 30-day lifecycle transition rules",
+        "Prune redundant snapshots older than retention policy"
+      ],
+      "estimated_savings_percentage": 30.0,
+      "effort": "low",
+      "risk": "low",
+      "applicable_providers": ["AWS", "Azure", "Google Cloud"]
+    },
+    {
+      "title": "Serve static dish images through Cloudflare's free CDN",
+      "service": "Networking",
+      "recommendation_type": "free_tier",
+      "description": "Move static image delivery to Cloudflare's free plan to cut paid CDN egress.",
+      "implementation_steps": [
+        "Point the media domain at Cloudflare",
+        "Set immutable Cache-Control headers for versioned assets"
+      ],
+      "estimated_savings_percentage": 40.0,
+      "effort": "low",
+      "risk": "low",
+      "applicable_providers": ["Cloudflare"]
+    },
+    {
+      "title": "Replace managed APM with Prometheus and Grafana",
+      "service": "Monitoring",
+      "recommendation_type": "open_source",
+      "description": "Self-host open-source Prometheus and Grafana instead of paid managed monitoring.",
+      "implementation_steps": [
+        "Deploy Prometheus and Grafana in a small container",
+        "Recreate key dashboards and alerts, then retire the paid service"
+      ],
+      "estimated_savings_percentage": 60.0,
+      "effort": "medium",
+      "risk": "medium",
+      "applicable_providers": ["Open Source"]
+    }
+  ]
+}

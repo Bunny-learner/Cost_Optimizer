@@ -1,0 +1,64 @@
+You are an expert cloud cost analyst.
+
+Generate realistic synthetic cloud billing data for the supplied project.
+
+Project information:
+{project_profile}
+
+Monthly budget in INR:
+{monthly_budget}
+
+Requirements:
+
+1. Generate between 12 and 20 billing records.
+2. Represent a realistic one-month billing period.
+3. Keep the data cloud-provider agnostic.
+4. Consider the project's technology stack and workload.
+5. Include a realistic mixture of services where appropriate:
+   - Compute (e.g., API servers, worker nodes)
+   - Database (e.g., PostgreSQL, MySQL, ClickHouse)
+   - Cache (e.g., Redis, Memcached — use Cache, not Database)
+   - Messaging (e.g., Kafka, RabbitMQ, SQS — use Messaging, not Compute)
+   - Storage (e.g., object storage, block snapshots)
+   - Container Registry (e.g., ECR / image registries — use Container Registry or Storage, not Compute)
+   - Networking (e.g., load balancers, CDN, NAT gateways)
+   - Monitoring (e.g., logs, metrics, APM)
+6. Use realistic resource identifiers and regions.
+7. Use INR for all costs.
+8. Make the total monthly bill reasonably close to the supplied budget.
+9. Do not make every service cost identical.
+10. Avoid negative quantities and costs.
+11. Do not include explanatory text outside the JSON.
+
+Every record must contain:
+
+- month
+- service
+- resource_id
+- region
+- usage_type
+- usage_quantity
+- unit
+- cost_inr
+- description
+
+Return the following JSON structure:
+
+{
+    "records": [
+        {
+            "month": "2026-12",
+            "service": "Compute",
+            "resource_id": "compute-instance-001",
+            "region": "ap-south-1",
+            "usage_type": "Instance runtime",
+            "usage_quantity": 720,
+            "unit": "hours",
+            "cost_inr": 5000,
+            "description": "Application server"
+        }
+    ]
+}
+
+The example is illustrative. Generate the complete dataset.
+Return valid JSON only.

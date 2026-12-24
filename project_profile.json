@@ -1,0 +1,20 @@
+{
+  "project_name": "QuickBite",
+  "project_description": "We are building QuickBite, an on-demand food delivery platform serving 50,000 daily active users across major Indian metro cities. The backend is built with Python (FastAPI), PostgreSQL for transactional order data, Redis for live rider tracking and session caching, and React Native mobile apps. Media assets such as restaurant menus and dish photos are stored in object storage behind a CDN.",
+  "budget_inr_per_month": 75000.0,
+  "tech_stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "Redis",
+    "React Native",
+    "Object Storage",
+    "CDN"
+  ],
+  "non_functional_requirements": [
+    "99.9% uptime",
+    "sub-200ms API latency during peak dinner hours",
+    "automated daily backups",
+    "horizontal auto-scaling"
+  ]
+}

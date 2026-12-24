@@ -1,0 +1,136 @@
+{
+  "records": [
+    {
+      "month": "2026-12",
+      "service": "Compute",
+      "resource_id": "api-server-01",
+      "region": "ap-south-1",
+      "usage_type": "Instance runtime",
+      "usage_quantity": 720,
+      "unit": "hours",
+      "cost_inr": 22000.0,
+      "description": "FastAPI application servers"
+    },
+    {
+      "month": "2026-12",
+      "service": "Compute",
+      "resource_id": "worker-node-01",
+      "region": "ap-south-1",
+      "usage_type": "Instance runtime",
+      "usage_quantity": 720,
+      "unit": "hours",
+      "cost_inr": 10000.0,
+      "description": "Background order processing workers"
+    },
+    {
+      "month": "2026-12",
+      "service": "Database",
+      "resource_id": "pg-primary-01",
+      "region": "ap-south-1",
+      "usage_type": "Managed PostgreSQL",
+      "usage_quantity": 720,
+      "unit": "hours",
+      "cost_inr": 18000.0,
+      "description": "Primary transactional PostgreSQL instance"
+    },
+    {
+      "month": "2026-12",
+      "service": "Database",
+      "resource_id": "pg-replica-01",
+      "region": "ap-south-1",
+      "usage_type": "Managed PostgreSQL Replica",
+      "usage_quantity": 720,
+      "unit": "hours",
+      "cost_inr": 7000.0,
+      "description": "Read replica for analytics queries"
+    },
+    {
+      "month": "2026-12",
+      "service": "Cache",
+      "resource_id": "redis-cluster-01",
+      "region": "ap-south-1",
+      "usage_type": "In-memory cache",
+      "usage_quantity": 720,
+      "unit": "hours",
+      "cost_inr": 8500.0,
+      "description": "Redis cluster for rider tracking and sessions"
+    },
+    {
+      "month": "2026-12",
+      "service": "Storage",
+      "resource_id": "media-bucket-01",
+      "region": "ap-south-1",
+      "usage_type": "Object storage",
+      "usage_quantity": 1200,
+      "unit": "GB",
+      "cost_inr": 3000.0,
+      "description": "Restaurant menus and dish images"
+    },
+    {
+      "month": "2026-12",
+      "service": "Storage",
+      "resource_id": "backup-snapshots-01",
+      "region": "ap-south-1",
+      "usage_type": "Block snapshots",
+      "usage_quantity": 500,
+      "unit": "GB",
+      "cost_inr": 2500.0,
+      "description": "Automated daily database snapshots"
+    },
+    {
+      "month": "2026-12",
+      "service": "Networking",
+      "resource_id": "cdn-dist-01",
+      "region": "global",
+      "usage_type": "CDN egress",
+      "usage_quantity": 2500,
+      "unit": "GB",
+      "cost_inr": 4500.0,
+      "description": "CDN delivery for mobile assets"
+    },
+    {
+      "month": "2026-12",
+      "service": "Networking",
+      "resource_id": "lb-api-01",
+      "region": "ap-south-1",
+      "usage_type": "Load balancer",
+      "usage_quantity": 720,
+      "unit": "hours",
+      "cost_inr": 2000.0,
+      "description": "Application load balancer"
+    },
+    {
+      "month": "2026-12",
+      "service": "Monitoring",
+      "resource_id": "apm-metrics-01",
+      "region": "ap-south-1",
+      "usage_type": "Metrics ingestion",
+      "usage_quantity": 150,
+      "unit": "GB",
+      "cost_inr": 2500.0,
+      "description": "Application metrics and alerting"
+    },
+    {
+      "month": "2026-12",
+      "service": "Monitoring",
+      "resource_id": "log-archive-01",
+      "region": "ap-south-1",
+      "usage_type": "Log storage",
+      "usage_quantity": 300,
+      "unit": "GB",
+      "cost_inr": 1500.0,
+      "description": "Centralized API access logs"
+    },
+    {
+      "month": "2026-12",
+      "service": "Compute",
+      "resource_id": "staging-api-01",
+      "region": "ap-south-1",
+      "usage_type": "Instance runtime",
+      "usage_quantity": 720,
+      "unit": "hours",
+      "cost_inr": 3500.0,
+      "description": "Staging environment running 24/7"
+    }
+  ]
+}
